@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "thief-novel"
+version = "1.0.0"
+description = "A lightweight cross-platform TXT novel reader"
+requires-python = ">=3.10"
+dependencies = [
+    "PySide6>=6.8,<7",
+    "pynput>=1.7.7,<2",
+]
+
+[project.scripts]
+thief-novel = "app:main"

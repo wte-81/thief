@@ -1,52 +1,48 @@
-<p align="center">
-  <a href="https://thief.im/" target="_blank">
-    <img width="200" src="images/thief.png">
-  </a>
-</p>
+# Thief Novel
 
-<h1 align="center">Thief </h1>
-<p align="center">一款真正的创新摸鱼神器</p>
+一个基于 Python 和 PySide6 的轻量级 TXT 小说阅读工具。
 
-## 什么是 Thief
+当前分支只保留小说功能，不再包含股票、网页、视频、PDF、Electron、Vue 或 macOS Touch Bar。
 
-> 免责声明：本产品禁止用于非法用途，一切违法行为与作者无关。
+## 功能
 
-**`Thief`** 是一款基于 **`Electron`** 开发的跨平台多功能(`真正创新的`)摸鱼软件，为了上班族打造的`上班必备神器`，使用此软件可以让上班`倍感轻松`，远离 **`ICU`**。
+- 打开本地 TXT 小说
+- UTF-8 / GB18030 编码读取
+- 分页、页码显示、跳页
+- 关键词搜索并跳转到对应页面
+- 自动翻页
+- 可自定义字体、颜色、窗口大小和位置
+- 透明、无边框、窗口置顶显示
+- 系统托盘菜单
+- 全局快捷键：上一页、下一页、老板键、自动翻页
+- 可选鼠标左键下一页、双击上一页；鼠标右键切换显示/隐藏
 
+## 运行
 
-- **多功能** 不仅仅支持 **`小说摸鱼`** ，还支持 **`股票`**、**`网页`**、**`视频`**、**`直播`**、**`PDF`** 等摸鱼模式
-- **隐蔽性** 每种摸鱼模式都提供了不同的摸鱼**`技巧`**，可以很隐秘地进行摸鱼
-- **跨平台** 支持 **`Win`** + **`Mac`** + **`Linux`** , 不管你用什么系统，**`Thief`** 都让你无缝隙摸鱼
+建议使用 Python 3.10 或更高版本：
 
+```bash
+python -m venv .venv
 
-## VScode
+# Windows
+.venv\Scripts\activate
 
-**Thief** 为用户提供 **`Vscode`** 版本，具体请看 https://github.com/cteamx/Thief-Book-VSCode
+# macOS / Linux
+source .venv/bin/activate
 
+pip install -r requirements.txt
+python app.py
+```
 
-## 版本区别
+首次运行后，在托盘菜单中打开“设置”，选择 TXT 文件。
 
+## 打包
 
-- **MAC** **`小说`**、**`股票`** 支持 **桌面模式** + **任务栏模式** + **TouchBar 模式**
-- **WIN / Linux**  **`小说`**、**`股票`** 只有 **桌面模式**
-- 其他摸鱼模式无区别
+```bash
+pip install pyinstaller
+pyinstaller --noconfirm --windowed --name ThiefNovel --icon static/icon.png app.py
+```
 
+打包结果位于 `dist/ThiefNovel` 或对应平台的可执行文件中。
 
-## 联系我
-
-
-**E-mail:** **sanjinhub#gmail.com**
-
-
-## 开源贡献
-
-
-<table>
-    <tr>
-        <td align="center"><a target="_bank" href="https://github.com/sanjinhub">
-                <img src="https://avatars1.githubusercontent.com/u/53846155?s=460&v=4" width="100px;" height="100px;" alt="" />
-                <div><sub><b>SanJin</b></sub>
-                    <div>
-            </a></td>
-    </tr>
-</table>
+全局快捷键在 Linux Wayland 环境下可能受桌面权限限制；此时仍可通过托盘菜单操作。
